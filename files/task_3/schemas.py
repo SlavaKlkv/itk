@@ -3,7 +3,7 @@ from datetime import date, datetime
 from enum import Enum
 from uuid import uuid4
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator, ConfigDict
 
 
 def to_camel_case(string: str) -> str:
@@ -20,10 +20,10 @@ class BaseEntity(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid4()))
     description: str | None = Field(default=None)
 
-    class model_config:
-        alias_generator = to_camel_case
-        populate_by_name = True
-
+    model_config = ConfigDict(
+        alias_generator=to_camel_case,
+        populate_by_name=True,
+    )
 
 class User(BaseEntity):
     title: str = Field(default='Пользователь')
